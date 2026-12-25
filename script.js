@@ -46,11 +46,11 @@ const hindi = {
   skip: 'सीधे सामग्री पर जाएँ',
   navProducts: 'प्रोडक्ट', navDashboards: 'डैशबोर्ड', navSkills: 'स्किल्स', navJourney: 'सफ़र', navContact: 'संपर्क',
   heroTitle: 'मैं Excel के रोज़ के काम को एक-क्लिक टूल में बदलता हूँ।',
-  heroLead: 'मैं सचिन जांगिड़ हूँ, राजस्थान से एक Excel ऑटोमेशन डेवलपर। मैंने Excel ऐड-इन XLBooster और Windows ऐप PDF Editor Pro बनाए हैं।',
-  heroCta: 'मेरा काम देखें', resume: 'रेज़्यूमे डाउनलोड करें', nowAt: 'डेवलपर,',
-  productsTitle: 'मेरे बनाए प्रोडक्ट',
+  heroLead: 'मैं सचिन जांगिड़ हूँ, राजस्थान से एक Excel ऑटोमेशन डेवलपर। Skill Course में Excel ऐड-इन XLBooster पर काम करता हूँ। Windows ऐप PDF Editor Pro भी मैंने बनाया है।',
+  heroCta: 'मेरा काम देखें', resume: 'रेज़्यूमे डाउनलोड करें', nowAt: 'Excel ऑटोमेशन डेवलपर,', nowOn: 'XLBooster पर काम जारी',
+  productsTitle: 'जिन प्रोडक्ट पर मैं काम करता हूँ',
   xlbText: 'Excel ऑपरेटर, MIS एग्ज़ीक्यूटिव और डेटा एनालिस्ट के लिए एक Excel ऐड-इन। यह शीट और रिपोर्ट एक्सपोर्ट करता है, शीट इंडेक्स बनाता है और रोज़ का दोहराव वाला काम बिना फ़ॉर्मूला या VBA के करता है।',
-  xlbCredit: 'इसे मैंने Skill Course के Founder और CEO <strong>सतीश धवले सर</strong> के मार्गदर्शन में बनाया है और इस पर मेरा काम जारी है।',
+  xlbCredit: 'Skill Course में Founder और CEO <strong>सतीश धवले सर</strong> के मार्गदर्शन में XLBooster के डेवलपमेंट पर काम करता हूँ।',
   xlbVisit: 'xlbooster.com देखें', watchDemo: 'डेमो वीडियो देखें',
   f1t: 'वर्कबुक इंडेक्स', f1: 'वर्कबुक की शीटों का इंडेक्स एक क्लिक में बनाता है।',
   f2t: 'ऑटोमेशन', f2: 'फ़ाइल, कोड और ईमेल ऑटोमेशन, सीधे रिबन से।',
@@ -59,7 +59,7 @@ const hindi = {
   f5t: 'डेटा कंट्रोल', f5: 'वैलिडेशन, प्रोटेक्शन, शीट मैनेजमेंट और डुप्लीकेट की रोकथाम।',
   f6t: 'मुफ़्त शुरुआत', f6: 'Basic प्लान मुफ़्त है, Pro टूल पेड प्लान में हैं।',
   pdfText: 'PDF देखने, एडिट करने, साइन करने, बदलने और सुरक्षित करने का EXE आधारित Windows ऐप। इसमें OCR है और Screen Text भी, जो स्क्रीन पर कहीं से भी टेक्स्ट कॉपी करता है। फ़ाइलें यूज़र के कंप्यूटर पर ही रहती हैं।',
-  pdfCredit: 'ओपन-सोर्स PDF टेक्नोलॉजी के आधार पर मेरा बनाया हुआ।', pdfAsk: 'डेमो के लिए पूछें',
+  pdfCredit: 'मेरा अपना प्रोजेक्ट, ओपन-सोर्स PDF टेक्नोलॉजी पर बना।', pdfAsk: 'डेमो के लिए पूछें',
   dashTitle: 'Power BI डैशबोर्ड', dashSub: 'हर रिपोर्ट लाइव है। खोलिए और फ़िल्टर खुद चलाकर देखिए।',
   skillsTitle: 'मैं किन टूल्स पर काम करता हूँ',
   skExcel: 'एडवांस फ़ॉर्मूले, पिवट टेबल, रिपोर्टिंग और मैक्रो से ऑटोमेशन', skBi: 'इंटरैक्टिव डैशबोर्ड, DAX और डेटा मॉडलिंग',
@@ -155,7 +155,7 @@ $$('.product, .steps li').forEach(el => el.classList.add('reveal'));
 $$('.reveal').forEach(el => seen.observe(el));
 
 /* ---------- formula bar ---------- */
-const formulas = ['=CREATE("XLBooster")', '=AUTOMATE("Excel reports")', '=CREATE("PDF Editor Pro")', '=BUILD("Power BI dashboards")'];
+const formulas = ['=DEVELOP("XLBooster")', '=AUTOMATE("Excel reports")', '=CREATE("PDF Editor Pro")', '=BUILD("Power BI dashboards")'];
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const out = $('#typed');
   let n = 0, at = formulas[0].length, erasing = true;
