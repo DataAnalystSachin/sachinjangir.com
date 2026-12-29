@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Mukta:wght@400;600;700&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=20261229">
 </head>
 <body>
   <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -80,24 +80,35 @@
     <section id="products">
       <div class="wrap">
         <h2 data-i18n="productsTitle">Products I work on</h2>
+      </div>
 
-        <article class="product main">
-          <div class="shots">
-            <button type="button" class="zoom" data-full="assets/products/xlbooster.jpg">
-              <img src="assets/products/xlbooster.jpg" width="1279" height="729" loading="lazy" alt="XLBooster website home page">
-            </button>
+      <article class="launch">
+        <div class="scene" aria-hidden="true">
+          <img src="assets/products/launch-sheet.webp" width="2400" height="1200" loading="lazy" alt="">
+          <img class="lift" src="assets/products/launch-rocket.webp" width="2400" height="1200" loading="lazy" alt="">
+          <img class="debris" src="assets/products/launch-cells.webp" width="2400" height="1200" loading="lazy" alt="">
+        </div>
+        <div class="wrap launch-text">
+          <h3>XLBooster</h3>
+          <p class="big" data-i18n="xlbText">An Excel add-in for Excel operators, MIS executives and data analysts. It exports sheets and reports, builds sheet indexes and handles repetitive office work without formulas or VBA.</p>
+          <p data-i18n-html="xlbCredit">I work on XLBooster's development at Skill Course, under the guidance of <strong>Satish Dhawale Sir</strong>, Founder and CEO.</p>
+          <div class="actions">
+            <a class="film" id="xlbDemo" href="https://www.youtube.com/watch?v=Zykv4eaVzcQ" target="_blank" rel="noopener">
+              <span class="film-pic"><img src="https://i.ytimg.com/vi/Zykv4eaVzcQ/mqdefault.jpg" width="320" height="180" loading="lazy" alt=""><span class="play-mark"></span></span>
+              <span><b data-i18n="watchDemo">Watch the demo</b><span class="film-info"><span data-i18n="masterclass">Full masterclass</span>, 4:02:13</span></span>
+            </a>
+            <a class="btn" href="https://xlbooster.com/" target="_blank" rel="noopener" data-i18n="xlbVisit">Visit xlbooster.com</a>
           </div>
-          <div class="product-text">
-            <h3>XLBooster</h3>
-            <p data-i18n="xlbText">An Excel add-in for Excel operators, MIS executives and data analysts. It exports sheets and reports, builds sheet indexes and handles repetitive office work without formulas or VBA.</p>
-            <p class="credit" data-i18n-html="xlbCredit">I work on XLBooster's development at Skill Course, under the guidance of <strong>Satish Dhawale Sir</strong>, Founder and CEO.</p>
-            <div class="actions">
-              <a class="btn primary" href="https://xlbooster.com/" target="_blank" rel="noopener" data-i18n="xlbVisit">Visit xlbooster.com</a>
-              <a class="btn" href="https://www.youtube.com/watch?v=xx4ACFGNjwY" target="_blank" rel="noopener" data-i18n="watchDemo">Watch the demo</a>
+        </div>
+      </article>
+
+      <div class="wrap docked">
+          <div class="ribbon-box" id="ribbonBox">
+            <div class="ribbon-bar"><p id="ribbonHint"></p></div>
+            <div class="ribbon" role="group" aria-label="XLBooster ribbon in Excel">
+              <div class="ribbon-strip"><img src="assets/products/xlbooster-ribbon.png" width="1910" height="161" loading="lazy" alt="The XLBooster tab in the Excel ribbon, with Workbook Index, Ask ChatGPT, AI Tools, File, Code and Email Automation, Data Manager and more"></div>
             </div>
-          </div>
-          <div class="ribbon" tabindex="0" role="group" aria-label="XLBooster ribbon in Excel">
-            <img src="assets/products/xlbooster-ribbon.png" width="1910" height="161" loading="lazy" alt="The XLBooster tab in the Excel ribbon, with Workbook Index, Ask ChatGPT, AI Tools, File, Code and Email Automation, Data Manager and more">
+            <div class="ribbon-info" id="ribbonInfo"></div>
           </div>
           <dl class="features">
             <div><dt data-i18n="f1t">Workbook index</dt><dd data-i18n="f1">Creates an index of the sheets in a workbook in one click.</dd></div>
@@ -107,7 +118,6 @@
             <div><dt data-i18n="f5t">Data control</dt><dd data-i18n="f5">Validation, protection, sheet management and duplicate prevention.</dd></div>
             <div><dt data-i18n="f6t">Free to start</dt><dd data-i18n="f6">A free Basic plan, with Pro tools in the paid plans.</dd></div>
           </dl>
-        </article>
 
         <article class="product flip">
           <div class="shots pair">
@@ -117,6 +127,7 @@
             <button type="button" class="zoom" data-full="assets/products/pdf-editor-pro-dark.jpg">
               <img src="assets/products/pdf-editor-pro-dark.jpg" width="1440" height="900" loading="lazy" alt="PDF Editor Pro home screen in the dark theme">
             </button>
+            <canvas class="reel" id="reel-pdf" width="440" height="440" data-src="assets/products/reel-pdf.webp" aria-hidden="true"></canvas>
           </div>
           <div class="product-text">
             <h3>PDF Editor Pro</h3>
@@ -130,18 +141,19 @@
       </div>
     </section>
 
-    <section id="dashboards">
+    <div class="runway" id="dashboards"><section>
       <div class="wrap">
         <h2 data-i18n="dashTitle">Power BI dashboards</h2>
         <p class="sub" data-i18n="dashSub">Every report is live. Open one and use the filters yourself.</p>
         <div class="cards" id="cards"></div>
         <noscript><p><a href="https://github.com/DataAnalystSachin?tab=repositories">See all dashboards on GitHub</a></p></noscript>
       </div>
-    </section>
+    </section></div>
 
     <section id="skills">
       <div class="wrap">
         <h2 data-i18n="skillsTitle">What I work with</h2>
+        <div class="skills-row">
         <div class="sheet" role="table" aria-label="Skills">
           <div role="row"><span role="rowheader"><img src="assets/icons/excel.png" alt="" width="28" height="28">Excel</span><span role="cell" data-i18n="skExcel">Advanced formulas, pivot tables, reporting and automation with macros</span></div>
           <div role="row"><span role="rowheader"><img src="assets/icons/power-bi.png" alt="" width="28" height="28">Power BI</span><span role="cell" data-i18n="skBi">Interactive dashboards, DAX and data modelling</span></div>
@@ -149,6 +161,8 @@
           <div role="row"><span role="rowheader"><img src="assets/icons/sql.png" alt="" width="28" height="28">SQL</span><span role="cell" data-i18n="skSql">Extracting data and writing queries</span></div>
           <div role="row"><span role="rowheader"><img src="assets/icons/python.png" alt="" width="28" height="28">Python</span><span role="cell" data-i18n="skPy">Working with data and automating routine tasks</span></div>
           <div role="row"><span role="rowheader"><img src="assets/icons/office.png" alt="" width="28" height="28">MS Office + AI</span><span role="cell" data-i18n="skAi">Faster reports, documents and presentations with AI tools</span></div>
+        </div>
+        <canvas class="reel" id="reel-cells" width="440" height="440" data-src="assets/products/reel-cells.webp" aria-hidden="true"></canvas>
         </div>
       </div>
     </section>
@@ -186,13 +200,16 @@
         <div>
           <h2 data-i18n="contactTitle">Let's automate your Excel work</h2>
           <p class="sub" data-i18n="contactSub">Need an Excel automation, a tool or a demo? Send me a message.</p>
+          <div class="reach">
           <ul class="links">
-            <li><a href="https://www.linkedin.com/in/sachin67/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://www.linkedin.com/in/sachinjangirdev/" target="_blank" rel="noopener">LinkedIn</a></li>
             <li><a href="https://github.com/DataAnalystSachin" target="_blank" rel="noopener">GitHub</a></li>
             <li><a href="https://www.instagram.com/sachinjangir6758" target="_blank" rel="noopener">Instagram</a></li>
             <li><a href="https://www.facebook.com/sachin.jangir.77398" target="_blank" rel="noopener">Facebook</a></li>
             <li><a href="https://www.newoaks.ai/share/cff03f7e780c4b3c92a7000bd801edc7" target="_blank" rel="noopener" data-i18n="jarvis">Ask my AI assistant, JARVIS</a></li>
           </ul>
+          <canvas class="reel" id="reel-plane" width="440" height="440" data-src="assets/products/reel-plane.webp" aria-hidden="true"></canvas>
+          </div>
         </div>
         <form id="form" action="https://api.web3forms.com/submit" method="POST">
           <input type="hidden" name="access_key" value="a540a870-41fe-4f73-981f-b9d3b3f0f169">
@@ -210,16 +227,23 @@
 
   <footer><div class="wrap foot"><p>© <span id="year">2026</span> Sachin Jangir</p><a href="#home" data-i18n="backTop">Back to top</a></div></footer>
 
+  <dialog id="film" aria-label="XLBooster Masterclass">
+    <button type="button" class="shut" aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="film-frame"></div>
+  </dialog>
   <dialog id="viewer" aria-label="Image viewer">
-    <button type="button" id="viewerClose" aria-label="Close">
+    <button type="button" class="shut" id="viewerClose" aria-label="Close">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
     <img id="viewerImg" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
   </dialog>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=20261229"></script>
+  <script src="ribbon.js?v=20261229"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" integrity="sha384-HOvlOYPIs/zjoIkWUGXkVmXsjr8GuZLV+Q+rcPwmJOVZVpvTSXQChiN4t9Euv9Vc" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" integrity="sha384-P8VzCVnT9NBUkMrpcIZrJbA7EBjJvh/fJS6PmP+4nLIM284DtsImIv8D0fFjIkeh" crossorigin="anonymous"></script>
-  <script type="module" src="motion.js"></script>
+  <script type="module" src="motion.js?v=20261229"></script>
 </body>
 </html>

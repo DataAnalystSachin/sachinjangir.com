@@ -51,7 +51,7 @@ const hindi = {
   productsTitle: 'जिन प्रोडक्ट पर मैं काम करता हूँ',
   xlbText: 'Excel ऑपरेटर, MIS एग्ज़ीक्यूटिव और डेटा एनालिस्ट के लिए एक Excel ऐड-इन। यह शीट और रिपोर्ट एक्सपोर्ट करता है, शीट इंडेक्स बनाता है और रोज़ का दोहराव वाला काम बिना फ़ॉर्मूला या VBA के करता है।',
   xlbCredit: 'Skill Course में Founder और CEO <strong>सतीश धवले सर</strong> के मार्गदर्शन में XLBooster के डेवलपमेंट पर काम करता हूँ।',
-  xlbVisit: 'xlbooster.com देखें', watchDemo: 'डेमो वीडियो देखें',
+  xlbVisit: 'xlbooster.com देखें', watchDemo: 'डेमो वीडियो देखें', masterclass: 'पूरी मास्टरक्लास',
   f1t: 'वर्कबुक इंडेक्स', f1: 'वर्कबुक की शीटों का इंडेक्स एक क्लिक में बनाता है।',
   f2t: 'ऑटोमेशन', f2: 'फ़ाइल, कोड और ईमेल ऑटोमेशन, सीधे रिबन से।',
   f3t: 'AI टूल', f3: 'Excel के अंदर ही ChatGPT से पूछें और AI से फ़ंक्शन बनाएँ।',
@@ -112,22 +112,25 @@ function setLanguage(next) {
   b.setAttribute('aria-label', lang === 'hi' ? 'View in English' : 'हिंदी में देखें');
 }
 setLanguage(store.get('lang'));
-$('#lang').addEventListener('click', () => { setLanguage(lang === 'hi' ? 'en' : 'hi'); store.set('lang', lang); document.dispatchEvent(new Event('langchange')); });
+// Turns the page over to its new look, where the browser supports it. how: 'cells' or 'rows' (style.css).
+function turn(how, apply) {
+  if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return apply();
+  document.documentElement.dataset.turn = how;
+  document.startViewTransition(apply);
+}
+$('#lang').addEventListener('click', () => turn('rows', () => {
+  setLanguage(lang === 'hi' ? 'en' : 'hi');
+  store.set('lang', lang);
+  document.dispatchEvent(new Event('langchange'));
+}));
 
 /* ---------- theme, menu ---------- */
 $('#theme').addEventListener('click', () => {
   const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-  const apply = () => {
+  turn('cells', () => {
     document.documentElement.dataset.theme = next;
     document.dispatchEvent(new Event('themechange'));
-  };
-  // The new theme opens as a circle from the button, where the browser supports it.
-  if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const r = $('#theme').getBoundingClientRect();
-    document.documentElement.style.setProperty('--tx', `${r.left + r.width / 2}px`);
-    document.documentElement.style.setProperty('--ty', `${r.top + r.height / 2}px`);
-    document.startViewTransition(apply);
-  } else apply();
+  });
   store.set('theme', next);
 });
 
@@ -140,13 +143,18 @@ document.addEventListener('keydown', e => {
 });
 
 /* ---------- scroll: current section and reveal ---------- */
+document.addEventListener('click', e => {
+  if (!e.target.closest('a[href^="#"]')) return;
+  document.documentElement.classList.add('glide');
+  setTimeout(() => document.documentElement.classList.remove('glide'), 300);
+});
 const spy = new IntersectionObserver(entries => entries.forEach(e => {
   if (!e.isIntersecting) return;
   $$('a', nav).forEach(a => {
     if (a.hash === '#' + e.target.id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
   });
 }), { rootMargin: '-40% 0px -55% 0px' });
-$$('main section').forEach(s => spy.observe(s));
+$$('main > [id]').forEach(s => spy.observe(s));
 
 const seen = new IntersectionObserver(entries => entries.forEach(e => {
   if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); }
@@ -194,6 +202,7 @@ $('#form').addEventListener('submit', async e => {
     if (!res.ok || !data.success) throw new Error(data.message || res.status);
     form.reset();
     status.textContent = ui[lang].sent;
+    document.dispatchEvent(new Event('sent'));
   } catch (err) {
     console.error('contact form:', err);
     status.textContent = ui[lang].failed;
